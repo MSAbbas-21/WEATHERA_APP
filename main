@@ -1,0 +1,28 @@
+import requests
+
+API_KEY = "generate_your_own_api_key"  # Replace with your OpenWeatherMap API key
+BASE_URL = "http://api.openweathermap.org/data/2.5/weather?"
+
+def get_weather(city):
+    url = BASE_URL + "q=" + city + "&appid=" + API_KEY + "&units=metric"
+    response = requests.get(url)
+    data = response.json()
+
+    # Debug: print the whole response if something goes wrong
+    # print(data)
+
+    if response.status_code == 200 and "main" in data:
+        main = data["main"]
+        weather = data["weather"][0]
+        print(f"\nCity: {city}")
+        print(f"Temperature: {main['temp']}°C")
+        print(f"Humidity: {main['humidity']}%")
+        print(f"Condition: {weather['description'].title()}")
+    else:
+        print("❌ Error: Could not fetch weather data.")
+        if "message" in data:
+            print("Reason:", data["message"])
+
+if __name__ == "__main__":
+    city = input("Enter city name: ")
+    get_weather(city)
